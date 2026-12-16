@@ -10,26 +10,26 @@
 <style>
 :root{
   --fox:#E87A3E; --fox2:#F2995A;
-  --pink:#FDE8EE; --pink2:#F7C6D5;
+  --pink:#2B1A21; --pink2:#5C3347;
   --white:#FFFDFB;
-  --lav:#ECE4FA; --lav2:#B89CE8;
-  --mint:#E3F3E8; --mint2:#8EC4A0;
-  --ink:#3A2924; --ink2:#6B534C;
+  --lav:#241C36; --lav2:#B89CE8;
+  --mint:#15261C; --mint2:#8EC4A0;
+  --ink:#F6ECE7; --ink2:#C2B1AA; --surface:#16100F;
   --serif:'Playfair Display',Georgia,serif;
   --sans:'Nunito','Plus Jakarta Sans',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.65;overflow-x:hidden}
+body{font-family:var(--sans);color:var(--ink);background:#000;line-height:1.65;overflow-x:hidden}
 h1,h2,h3{font-family:var(--serif);line-height:1.15;font-weight:700}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--lav2);outline-offset:3px;border-radius:10px}
 .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
 
 /* hero */
-.hero{background:linear-gradient(180deg,var(--pink) 0%,var(--white) 100%);position:relative;padding:72px 0 120px}
+.hero{background:linear-gradient(180deg,#22131a 0%,#000 100%);position:relative;padding:72px 0 120px}
 .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
-.badge{display:inline-block;background:var(--lav);color:#5b3fa0;padding:6px 16px;border-radius:99px;font-weight:700;font-size:.9rem;margin-bottom:18px}
+.badge{display:inline-block;background:var(--lav);color:#D3C2F7;padding:6px 16px;border-radius:99px;font-weight:700;font-size:.9rem;margin-bottom:18px}
 .hero h1{font-size:clamp(2.4rem,6vw,4.2rem);margin-bottom:18px}
 .hero h1 em{color:var(--fox);font-style:italic}
 .hero p{color:var(--ink2);font-size:1.15rem;max-width:46ch;margin-bottom:28px}
@@ -37,7 +37,7 @@ a{color:inherit}
   transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s,box-shadow .25s;box-shadow:0 8px 20px -8px rgba(232,122,62,.6)}
 .btn:hover{transform:translateY(-3px) scale(1.04);background:var(--fox2)}
 .btn:active{transform:scale(.97)}
-.btn.soft{background:var(--white);color:var(--fox);box-shadow:0 6px 18px -10px rgba(58,41,36,.35);margin-left:10px}
+.btn.soft{background:var(--surface);color:var(--fox);box-shadow:0 6px 18px -10px rgba(58,41,36,.35);margin-left:10px}
 .art{position:relative}
 .art svg{width:100%;height:auto;display:block}
 .float{position:absolute;animation:bob 5s ease-in-out infinite;pointer-events:none}
@@ -60,13 +60,13 @@ section{padding:84px 0;position:relative}
 
 /* filters */
 .filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
-.chip{font:700 .95rem var(--sans);border:2px solid var(--pink2);background:var(--white);color:var(--ink2);padding:8px 20px;border-radius:99px;cursor:pointer;transition:all .3s}
+.chip{font:700 .95rem var(--sans);border:2px solid var(--pink2);background:var(--surface);color:var(--ink2);padding:8px 20px;border-radius:99px;cursor:pointer;transition:all .3s}
 .chip:hover{border-color:var(--fox2)}
-.chip[aria-pressed=true]{background:var(--mint);border-color:var(--mint2);color:#2f6a46}
+.chip[aria-pressed=true]{background:var(--mint);border-color:var(--mint2);color:#A9DCBB}
 
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
-.card{background:var(--white);border:2px solid var(--pink);border-radius:28px;padding:26px;cursor:pointer;text-align:left;font:inherit;color:inherit;
+.card{background:var(--surface);border:2px solid var(--pink);border-radius:28px;padding:26px;cursor:pointer;text-align:left;font:inherit;color:inherit;
   transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s,background .4s,border-color .4s,opacity .4s}
 .card:hover{transform:translateY(-8px);box-shadow:0 22px 34px -22px rgba(232,122,62,.55)}
 .card .ico{font-size:2rem;display:inline-grid;place-items:center;width:58px;height:58px;border-radius:20px;background:var(--pink);margin-bottom:14px;transition:transform .4s}
@@ -84,9 +84,9 @@ section{padding:84px 0;position:relative}
 .hint{display:block;margin-top:14px;font-size:.85rem;font-weight:700;color:var(--fox)}
 
 /* palette */
-.palette{background:linear-gradient(180deg,var(--white),var(--lav) 140%)}
+.palette{background:linear-gradient(180deg,#000,var(--lav) 140%)}
 .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
-.sw{border:0;border-radius:26px;padding:0;overflow:hidden;cursor:pointer;background:var(--white);box-shadow:0 10px 26px -20px rgba(58,41,36,.5);
+.sw{border:0;border-radius:26px;padding:0;overflow:hidden;cursor:pointer;background:var(--surface);box-shadow:0 10px 26px -20px rgba(58,41,36,.5);
   font:inherit;color:inherit;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
 .sw:hover{transform:translateY(-6px) rotate(-1.2deg)}
 .sw .col{height:120px;transition:height .4s}
@@ -101,7 +101,7 @@ section{padding:84px 0;position:relative}
 .secret .box{max-width:620px;margin:0 auto;background:var(--pink);border-radius:36px;padding:48px 28px;position:relative;overflow:hidden}
 .note{max-height:0;opacity:0;transform:translateY(14px) scale(.96);transition:all .7s cubic-bezier(.34,1.56,.64,1);overflow:hidden}
 .note.show{max-height:320px;opacity:1;transform:none;margin-top:28px}
-.note p{background:var(--white);padding:22px 24px;border-radius:22px;font-family:var(--serif);font-size:1.25rem;box-shadow:0 14px 28px -22px rgba(58,41,36,.6)}
+.note p{background:var(--surface);padding:22px 24px;border-radius:22px;font-family:var(--serif);font-size:1.25rem;box-shadow:0 14px 28px -22px rgba(58,41,36,.6)}
 .note small{display:block;margin-top:10px;color:var(--ink2)}
 .heart{position:absolute;color:var(--fox2);opacity:0;pointer-events:none;font-size:1.4rem;animation:rise 1.6s ease-out forwards}
 @keyframes rise{from{opacity:1;transform:translateY(0) scale(.6)}to{opacity:0;transform:translateY(-120px) scale(1.2)}}
@@ -146,10 +146,10 @@ footer .paws{letter-spacing:.6em;color:var(--fox2);margin-bottom:10px}
       <span class="float b" aria-hidden="true">✨</span>
       <span class="float c" aria-hidden="true">🌸</span>
       <svg viewBox="0 0 400 380" role="img" aria-label="Улыбающаяся рыжая лисичка среди цветов и листьев">
-        <ellipse cx="200" cy="330" rx="170" ry="30" fill="#E3F3E8"/>
-        <circle cx="90" cy="120" r="70" fill="#ECE4FA" opacity=".8"/>
-        <circle cx="320" cy="90" r="50" fill="#F7C6D5" opacity=".8"/>
-        <circle cx="320" cy="250" r="60" fill="#E3F3E8"/>
+        <ellipse cx="200" cy="330" rx="170" ry="30" fill="#15261C"/>
+        <circle cx="90" cy="120" r="70" fill="#2A2140"/>
+        <circle cx="320" cy="90" r="50" fill="#3A2230"/>
+        <circle cx="320" cy="250" r="60" fill="#15261C"/>
         <g class="tail"><path d="M150 300c-70 10-110-40-90-90 20 30 50 40 90 30z" fill="#E87A3E"/><path d="M62 212c-6 18-2 34 8 46 6-16 14-28 30-38-14 2-26-2-38-8z" fill="#FFFDFB"/></g>
         <path d="M150 300c0-60 20-100 60-100s60 40 60 100z" fill="#F2995A"/>
         <path d="M185 300c0-40 10-70 25-70s25 30 25 70z" fill="#FFFDFB"/>
@@ -169,7 +169,7 @@ footer .paws{letter-spacing:.6em;color:var(--fox2);margin-bottom:10px}
       </svg>
     </div>
   </div>
-  <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 40c240 50 480-40 720-5s480 30 720-10v45H0z" fill="#FFFDFB"/></svg></div>
+  <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 40c240 50 480-40 720-5s480 30 720-10v45H0z" fill="#000"/></svg></div>
 </header>
 
 <main>
@@ -207,7 +207,7 @@ footer .paws{letter-spacing:.6em;color:var(--fox2);margin-bottom:10px}
 </main>
 
 <footer>
-  <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 30c240-40 480 30 720 10s480-40 720 0v30H0z" fill="#FDE8EE" transform="translate(0 0)"/></svg></div>
+  <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 30c240-40 480 30 720 10s480-40 720 0v30H0z" fill="#2B1A21"/></svg></div>
   <div class="paws" aria-hidden="true">🐾 🐾 🐾</div>
   <p>Лисья Поляна — тихая история о рыжих шубках и лесных тропинках.</p>
   <p style="font-size:.9rem">Сделано с теплом. Будем уважать диких лис и не будем их беспокоить.</p>
@@ -264,7 +264,7 @@ colors.forEach((c,k)=>{
     document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on');
     mood.style.opacity=0;
     setTimeout(()=>{mood.textContent=c[2];mood.style.opacity=1;},200);
-    document.getElementById('paleta').style.background=`linear-gradient(180deg,#FFFDFB,${c[3]?'#FDE8EE':c[1]+'33'} 140%)`;
+    document.getElementById('paleta').style.background=`linear-gradient(180deg,#000,${c[3]?'#2B1A21':c[1]+'40'} 140%)`;
   });
   sw.appendChild(b);
 });
