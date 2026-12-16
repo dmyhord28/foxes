@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Лисья Поляна — сказка о рыжих лисичках</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fox:#E87A3E; --fox2:#F2995A;
+  --pink:#FDE8EE; --pink2:#F7C6D5;
+  --white:#FFFDFB;
+  --lav:#ECE4FA; --lav2:#B89CE8;
+  --mint:#E3F3E8; --mint2:#8EC4A0;
+  --ink:#3A2924; --ink2:#6B534C;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Nunito','Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.65;overflow-x:hidden}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;font-weight:700}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lav2);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--pink) 0%,var(--white) 100%);position:relative;padding:72px 0 120px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.badge{display:inline-block;background:var(--lav);color:#5b3fa0;padding:6px 16px;border-radius:99px;font-weight:700;font-size:.9rem;margin-bottom:18px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);margin-bottom:18px}
+.hero h1 em{color:var(--fox);font-style:italic}
+.hero p{color:var(--ink2);font-size:1.15rem;max-width:46ch;margin-bottom:28px}
+.btn{font:700 1rem var(--sans);background:var(--fox);color:#fff;border:0;padding:14px 28px;border-radius:99px;cursor:pointer;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s,box-shadow .25s;box-shadow:0 8px 20px -8px rgba(232,122,62,.6)}
+.btn:hover{transform:translateY(-3px) scale(1.04);background:var(--fox2)}
+.btn:active{transform:scale(.97)}
+.btn.soft{background:var(--white);color:var(--fox);box-shadow:0 6px 18px -10px rgba(58,41,36,.35);margin-left:10px}
+.art{position:relative}
+.art svg{width:100%;height:auto;display:block}
+.float{position:absolute;animation:bob 5s ease-in-out infinite;pointer-events:none}
+.float.a{top:2%;left:4%;font-size:1.8rem;animation-delay:-1s}
+.float.b{top:12%;right:2%;font-size:1.4rem;animation-delay:-2.5s}
+.float.c{bottom:8%;left:0;font-size:1.5rem;animation-delay:-3.5s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.tail{transform-origin:150px 300px;animation:sway 4s ease-in-out infinite}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+.wave{position:absolute;left:0;right:0;bottom:-1px;line-height:0}
+.wave svg{width:100%;height:70px}
+
+/* sections */
+section{padding:84px 0;position:relative}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:10px}
+.sec-head p{color:var(--ink2);max-width:52ch;margin:0 auto}
+
+/* filters */
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.chip{font:700 .95rem var(--sans);border:2px solid var(--pink2);background:var(--white);color:var(--ink2);padding:8px 20px;border-radius:99px;cursor:pointer;transition:all .3s}
+.chip:hover{border-color:var(--fox2)}
+.chip[aria-pressed=true]{background:var(--mint);border-color:var(--mint2);color:#2f6a46}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:var(--white);border:2px solid var(--pink);border-radius:28px;padding:26px;cursor:pointer;text-align:left;font:inherit;color:inherit;
+  transition:transform .4s cubic-bezier(.34,1.56,.64,1),box-shadow .4s,background .4s,border-color .4s,opacity .4s}
+.card:hover{transform:translateY(-8px);box-shadow:0 22px 34px -22px rgba(232,122,62,.55)}
+.card .ico{font-size:2rem;display:inline-grid;place-items:center;width:58px;height:58px;border-radius:20px;background:var(--pink);margin-bottom:14px;transition:transform .4s}
+.card:hover .ico{transform:rotate(-8deg) scale(1.1)}
+.card h3{font-size:1.3rem;margin-bottom:8px}
+.card p{color:var(--ink2);font-size:.98rem}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease,margin .45s}
+.more>div{overflow:hidden}
+.more span{display:block;padding-top:12px;margin-top:12px;border-top:2px dashed var(--pink2);color:var(--ink);font-weight:600;font-size:.95rem}
+.card[aria-expanded=true] .more{grid-template-rows:1fr}
+.card[aria-expanded=true]{background:var(--pink);border-color:var(--pink2)}
+.card[data-mood=forest][aria-expanded=true]{background:var(--mint);border-color:var(--mint2)}
+.card[data-mood=night][aria-expanded=true]{background:var(--lav);border-color:var(--lav2)}
+.card.hide{display:none}
+.hint{display:block;margin-top:14px;font-size:.85rem;font-weight:700;color:var(--fox)}
+
+/* palette */
+.palette{background:linear-gradient(180deg,var(--white),var(--lav) 140%)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px}
+.sw{border:0;border-radius:26px;padding:0;overflow:hidden;cursor:pointer;background:var(--white);box-shadow:0 10px 26px -20px rgba(58,41,36,.5);
+  font:inherit;color:inherit;transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.sw:hover{transform:translateY(-6px) rotate(-1.2deg)}
+.sw .col{height:120px;transition:height .4s}
+.sw:hover .col,.sw.on .col{height:150px}
+.sw .txt{padding:14px 16px 18px;text-align:left}
+.sw b{display:block;font-family:var(--serif);font-size:1.1rem}
+.sw small{color:var(--ink2)}
+.mood-line{text-align:center;margin-top:28px;min-height:2.2em;font-family:var(--serif);font-style:italic;font-size:1.2rem;color:var(--ink2);transition:opacity .3s}
+
+/* secret */
+.secret{text-align:center}
+.secret .box{max-width:620px;margin:0 auto;background:var(--pink);border-radius:36px;padding:48px 28px;position:relative;overflow:hidden}
+.note{max-height:0;opacity:0;transform:translateY(14px) scale(.96);transition:all .7s cubic-bezier(.34,1.56,.64,1);overflow:hidden}
+.note.show{max-height:320px;opacity:1;transform:none;margin-top:28px}
+.note p{background:var(--white);padding:22px 24px;border-radius:22px;font-family:var(--serif);font-size:1.25rem;box-shadow:0 14px 28px -22px rgba(58,41,36,.6)}
+.note small{display:block;margin-top:10px;color:var(--ink2)}
+.heart{position:absolute;color:var(--fox2);opacity:0;pointer-events:none;font-size:1.4rem;animation:rise 1.6s ease-out forwards}
+@keyframes rise{from{opacity:1;transform:translateY(0) scale(.6)}to{opacity:0;transform:translateY(-120px) scale(1.2)}}
+
+/* footer */
+footer{background:var(--pink);padding:64px 0 36px;text-align:center;position:relative;margin-top:60px}
+footer .wave{top:-69px;bottom:auto}
+footer p{color:var(--ink2);max-width:46ch;margin:0 auto 8px}
+footer .paws{letter-spacing:.6em;color:var(--fox2);margin-bottom:10px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:820px){
+  .hero{padding:48px 0 100px}
+  .hero .wrap{grid-template-columns:1fr;text-align:center}
+  .hero p{margin-left:auto;margin-right:auto}
+  .art{max-width:380px;margin:0 auto}
+  .btn.soft{margin:10px 0 0}
+  section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="rv">
+      <span class="badge">Сказка с лесной поляны</span>
+      <h1>Добро пожаловать на <em>Лисью</em> Поляну</h1>
+      <p>Когда становится тихо и лес пахнет мхом и дождём, на поляну выходят рыжие лисички. Пойдём, узнаешь их секреты.</p>
+      <button class="btn" id="go">Познакомиться с лисичками</button>
+      <button class="btn soft" id="goSecret">Лисий секрет</button>
+    </div>
+    <div class="art rv" style="--d:.15s">
+      <span class="float a" aria-hidden="true">🍃</span>
+      <span class="float b" aria-hidden="true">✨</span>
+      <span class="float c" aria-hidden="true">🌸</span>
+      <svg viewBox="0 0 400 380" role="img" aria-label="Улыбающаяся рыжая лисичка среди цветов и листьев">
+        <ellipse cx="200" cy="330" rx="170" ry="30" fill="#E3F3E8"/>
+        <circle cx="90" cy="120" r="70" fill="#ECE4FA" opacity=".8"/>
+        <circle cx="320" cy="90" r="50" fill="#F7C6D5" opacity=".8"/>
+        <circle cx="320" cy="250" r="60" fill="#E3F3E8"/>
+        <g class="tail"><path d="M150 300c-70 10-110-40-90-90 20 30 50 40 90 30z" fill="#E87A3E"/><path d="M62 212c-6 18-2 34 8 46 6-16 14-28 30-38-14 2-26-2-38-8z" fill="#FFFDFB"/></g>
+        <path d="M150 300c0-60 20-100 60-100s60 40 60 100z" fill="#F2995A"/>
+        <path d="M185 300c0-40 10-70 25-70s25 30 25 70z" fill="#FFFDFB"/>
+        <path d="M130 130l8-70 50 36z" fill="#E87A3E"/><path d="M270 130l-8-70-50 36z" fill="#E87A3E"/>
+        <path d="M143 112l3-30 22 16z" fill="#F7C6D5"/><path d="M257 112l-3-30-22 16z" fill="#F7C6D5"/>
+        <path d="M128 140c0-42 36-60 72-60s72 18 72 60c0 38-30 70-72 70s-72-32-72-70z" fill="#E87A3E"/>
+        <path d="M128 150c30 6 50 28 72 54 22-26 42-48 72-54-4 36-32 62-72 62s-68-26-72-62z" fill="#FFFDFB"/>
+        <g class="eye"><ellipse cx="166" cy="140" rx="7" ry="9" fill="#3A2924"/><circle cx="168" cy="136" r="2.5" fill="#fff"/></g>
+        <g class="eye"><ellipse cx="234" cy="140" rx="7" ry="9" fill="#3A2924"/><circle cx="236" cy="136" r="2.5" fill="#fff"/></g>
+        <ellipse cx="200" cy="168" rx="9" ry="6.5" fill="#3A2924"/>
+        <path d="M188 180q12 12 24 0" stroke="#3A2924" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="150" cy="166" r="10" fill="#F7C6D5" opacity=".9"/><circle cx="250" cy="166" r="10" fill="#F7C6D5" opacity=".9"/>
+        <g stroke="#8EC4A0" stroke-width="4" stroke-linecap="round"><path d="M60 330v-40M110 335v-30M300 335v-45M350 328v-35"/></g>
+        <g><circle cx="60" cy="286" r="12" fill="#F7C6D5"/><circle cx="60" cy="286" r="4" fill="#E87A3E"/><circle cx="110" cy="300" r="10" fill="#B89CE8"/><circle cx="110" cy="300" r="3.5" fill="#FFFDFB"/>
+        <circle cx="300" cy="286" r="12" fill="#FFFDFB" stroke="#F7C6D5" stroke-width="2"/><circle cx="300" cy="286" r="4" fill="#E87A3E"/><circle cx="350" cy="290" r="10" fill="#F7C6D5"/><circle cx="350" cy="290" r="3.5" fill="#B89CE8"/></g>
+        <path d="M80 330q-20-20 0-34 8 20 0 34zM330 332q20-22 0-36-8 22 0 36z" fill="#8EC4A0"/>
+      </svg>
+    </div>
+  </div>
+  <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 40c240 50 480-40 720-5s480 30 720-10v45H0z" fill="#FFFDFB"/></svg></div>
+</header>
+
+<main>
+<section id="ciekawostki">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>Страницы из лисьего дневника</h2><p>Нажми на карточку, чтобы открыть интересный факт. Фильтры помогут выбрать тему.</p></div>
+    <div class="filters rv" role="group" aria-label="Фильтр карточек">
+      <button class="chip" aria-pressed="true" data-f="all">Все</button>
+      <button class="chip" aria-pressed="false" data-f="senses">Чувства</button>
+      <button class="chip" aria-pressed="false" data-f="life">Привычки</button>
+      <button class="chip" aria-pressed="false" data-f="forest">Лес</button>
+    </div>
+    <div class="grid" id="cards"></div>
+  </div>
+</section>
+
+<section class="palette" id="paleta">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>Лесная палитра и настроение</h2><p>Коснись образца — и почувствуешь, какое настроение несёт этот цвет.</p></div>
+    <div class="swatches" id="sw"></div>
+    <p class="mood-line" id="mood" aria-live="polite">Выбери цвет, чтобы почувствовать атмосферу поляны.</p>
+  </div>
+</section>
+
+<section class="secret" id="sekret">
+  <div class="wrap">
+    <div class="box rv">
+      <h2>Лисий секрет на сегодня</h2>
+      <p style="color:var(--ink2);margin:10px 0 24px">Маленькая записка от лисы — по одной за клик.</p>
+      <button class="btn" id="reveal" aria-controls="note">Открыть сообщение</button>
+      <div class="note" id="note" aria-live="polite"><p id="noteText"></p><small>Нажми ещё раз, чтобы получить следующую записку.</small></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 30c240-40 480 30 720 10s480-40 720 0v30H0z" fill="#FDE8EE" transform="translate(0 0)"/></svg></div>
+  <div class="paws" aria-hidden="true">🐾 🐾 🐾</div>
+  <p>Лисья Поляна — тихая история о рыжих шубках и лесных тропинках.</p>
+  <p style="font-size:.9rem">Сделано с теплом. Будем уважать диких лис и не будем их беспокоить.</p>
+</footer>
+
+<script>
+const facts=[
+ {t:'Слух как радар',i:'👂',c:'senses',m:'night',p:'Лиса слышит шорох мыши под снегом.',x:'Большие уши помогают улавливать звуки издалека — даже из-под слоя снега.'},
+ {t:'Нос-детектив',i:'🌸',c:'senses',m:'forest',p:'Запах — это карта мира для лисы.',x:'Нюх помогает находить еду и узнавать метки, оставленные другими лисами.'},
+ {t:'Прыжок в снег',i:'❄️',c:'life',m:'night',p:'Знаменитый лисий «мышиный прыжок».',x:'Лиса высоко подпрыгивает и ныряет мордочкой в снег, чтобы поймать добычу, спрятанную внизу.'},
+ {t:'Пушистый шарф',i:'🧣',c:'life',m:'default',p:'Хвост — одеяло, руль и сигнал.',x:'В холодные ночи лиса укрывает им нос и лапы. Ещё хвост помогает держать равновесие на бегу.'},
+ {t:'Нора — родной дом',i:'🏡',c:'forest',m:'forest',p:'Семейный дом под землёй.',x:'Лисята растут в норе, а первые вылазки начинаются прямо у входа.'},
+ {t:'Лесной болтун',i:'💬',c:'life',m:'default',p:'Визг, лай и чириканье.',x:'Лисы общаются множеством звуков, и у каждого есть своё значение.'},
+ {t:'Ночные путники',i:'🌙',c:'forest',m:'night',p:'Чаще всего выходят в сумерках.',x:'Зрачки лисы вертикальные, как у кошки, — это помогает видеть в полумраке.'},
+ {t:'Всеядный лакомка',i:'🫐',c:'forest',m:'forest',p:'Не только мыши.',x:'В меню лисы есть насекомые, фрукты, ягоды и дождевые черви — в зависимости от времени года.'}
+];
+const grid=document.getElementById('cards');
+facts.forEach((f,k)=>{
+  const b=document.createElement('button');
+  b.className='card rv';b.dataset.cat=f.c;b.dataset.mood=f.m;b.style.setProperty('--d',(k%4)*.08+'s');
+  b.setAttribute('aria-expanded','false');
+  b.innerHTML=`<span class="ico" aria-hidden="true">${f.i}</span><h3>${f.t}</h3><p>${f.p}</p><span class="more"><div><span>${f.x}</span></div></span><span class="hint">Показать факт</span>`;
+  b.addEventListener('click',()=>{
+    const o=b.getAttribute('aria-expanded')==='true';
+    b.setAttribute('aria-expanded',!o);
+    b.querySelector('.hint').textContent=o?'Показать факт':'Свернуть';
+  });
+  grid.appendChild(b);
+});
+
+const chips=document.querySelectorAll('.chip');
+chips.forEach(c=>c.addEventListener('click',()=>{
+  chips.forEach(x=>x.setAttribute('aria-pressed',x===c));
+  const f=c.dataset.f;
+  document.querySelectorAll('.card').forEach(card=>{
+    const show=f==='all'||card.dataset.cat===f;
+    if(show){card.classList.remove('hide');card.style.opacity=0;requestAnimationFrame(()=>requestAnimationFrame(()=>card.style.opacity=1));}
+    else card.classList.add('hide');
+  });
+}));
+
+const colors=[
+ ['Рыжая лиса','#E87A3E','Тепло костра и осенняя листва.'],
+ ['Нежно-розовый','#F7C6D5','Рассвет над лугом.'],
+ ['Белый','#FFFDFB','Первый снег и лисий воротничок.',true],
+ ['Лаванда','#B89CE8','Сумерки и шёпот вечерней поляны.'],
+ ['Пастельно-зелёный','#8EC4A0','Молодой мох и весенние листочки.']
+];
+const sw=document.getElementById('sw'),mood=document.getElementById('mood');
+colors.forEach((c,k)=>{
+  const b=document.createElement('button');b.className='sw rv';b.style.setProperty('--d',k*.07+'s');
+  b.innerHTML=`<div class="col" style="background:${c[1]};${c[3]?'border-bottom:2px solid #F7C6D5':''}"></div><div class="txt"><b>${c[0]}</b><small>${c[1]}</small></div>`;
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    mood.style.opacity=0;
+    setTimeout(()=>{mood.textContent=c[2];mood.style.opacity=1;},200);
+    document.getElementById('paleta').style.background=`linear-gradient(180deg,#FFFDFB,${c[3]?'#FDE8EE':c[1]+'33'} 140%)`;
+  });
+  sw.appendChild(b);
+});
+
+const notes=[
+ 'Лучшие тропинки появляются, когда кто-то первым не боится.',
+ 'Даже самая маленькая лисичка отбрасывает на лесную стену очень длинную тень.',
+ 'Если сегодня было трудно, свернись клубочком. Завтра снова будет утро.',
+ 'Любопытство — лучший фонарь в тёмном лесу.',
+ 'Тихо тоже можно уйти далеко.'
+];
+let ni=-1;
+const note=document.getElementById('note'),nt=document.getElementById('noteText'),box=document.querySelector('.secret .box');
+document.getElementById('reveal').addEventListener('click',e=>{
+  ni=(ni+1)%notes.length;
+  note.classList.remove('show');
+  setTimeout(()=>{nt.textContent=notes[ni];note.classList.add('show');},note.classList.contains('show')?250:0);
+  e.target.textContent='Следующая записка';
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    for(let i=0;i<6;i++){
+      const h=document.createElement('span');h.className='heart';h.textContent=['♥','🍃','✨'][i%3];
+      h.style.left=(25+Math.random()*50)+'%';h.style.top='70%';h.style.animationDelay=i*.08+'s';
+      box.appendChild(h);setTimeout(()=>h.remove(),2000);
+    }
+  }
+});
+
+document.getElementById('go').addEventListener('click',()=>document.getElementById('ciekawostki').scrollIntoView({behavior:'smooth'}));
+document.getElementById('goSecret').addEventListener('click',()=>document.getElementById('sekret').scrollIntoView({behavior:'smooth'}));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
